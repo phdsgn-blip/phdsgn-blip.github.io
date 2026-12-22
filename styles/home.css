@@ -264,15 +264,30 @@
     --project-block-padding: clamp(40px, 1.666667vw + 16px, 48px);
     --project-section-gap: clamp(32px, 1.666667vw + 8px, 40px);
     --project-list-gap: var(--project-section-gap);
-    grid-template-columns: var(--profile-width) minmax(0, 1fr);
+    grid-template-columns: min(var(--profile-width), calc(100% - 640px)) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     align-items: start;
   }
 
+  .home-layout > .site-header {
+    grid-column: 2;
+    grid-row: 1;
+    min-inline-size: 0;
+    container-type: inline-size;
+  }
+
+  .home-projects-column {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
   .home-profile {
+    grid-column: 1;
+    grid-row: 1 / 3;
     position: sticky;
     inset-block-start: 0;
     display: flex;
-    block-size: calc(100dvh - var(--visible-header-height, var(--desktop-header-height)));
+    block-size: 100dvh;
     overflow: hidden;
     border-block-end: 0;
     border-inline-end: 1px solid var(--color-rule);

@@ -70,7 +70,7 @@
   --type-link: 400 0.875rem / 1.1875rem var(--font-body);
   --type-link-medium: 500 0.875rem / 1.1875rem var(--font-body);
   --type-link-mono: 400 0.875rem / 1.1875rem var(--font-mono);
-  --type-brand: 400 1.125rem / 1.375rem var(--font-display);
+  --type-brand: 400 1rem / 1.25rem var(--font-display);
   --tracking-heading: 0.025rem;
   --tracking-caption: 0.0375rem;
   --tracking-label: 0.0875rem;

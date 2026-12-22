@@ -56,7 +56,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-block-size: var(--control-height);
   justify-self: start;
   white-space: nowrap;
@@ -262,5 +262,32 @@
 @media (prefers-reduced-motion: reduce) {
   .brand:hover .brand__mark {
     transform: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .home-layout > .site-header .site-header__inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .home-layout > .site-header .nav-link { white-space: nowrap; }
+  .home-layout > .site-header .brand,
+  .home-layout > .site-header .site-header__contact,
+  .home-layout > .site-header .language-switch { flex-shrink: 0; }
+
+  @container (max-width: 1000px) {
+    .home-layout > .site-header .site-header__inner { padding-inline: 24px; }
+    .home-layout > .site-header .nav-list { gap: 16px; }
+    .home-layout > .site-header .site-header__contact { padding-inline: 16px; }
+  }
+
+  @container (max-width: 780px) {
+    .home-layout > .site-header .site-header__inner { padding-inline: 16px; gap: 10px; }
+    .home-layout > .site-header .nav-list { gap: 12px; }
+    .home-layout > .site-header .site-header__contact { padding-inline: 12px; }
+    .home-layout > .site-header .nav-link__label--full { display: none; }
+    .home-layout > .site-header .nav-link__label--short { display: inline; }
   }
 }

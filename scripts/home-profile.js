@@ -7,29 +7,6 @@ if (profile) {
   const position = profile.querySelector(".profile-position");
   const contact = profile.querySelector(".profile-contact");
   const main = profile.querySelector(".profile-main");
-  const header = document.querySelector(".site-header");
-
-  // The profile fills the visible space beneath the part of the header
-  // still on screen, then fills the viewport once the header scrolls away.
-  let viewportFrame = 0;
-  const updateAvailableHeight = () => {
-    viewportFrame = 0;
-    if (!desktop.matches || !header) {
-      profile.style.removeProperty("--visible-header-height");
-      return;
-    }
-    const bounds = header.getBoundingClientRect();
-    const visible = Math.max(0, Math.min(bounds.height, bounds.bottom));
-    const value = `${visible}px`;
-    if (profile.style.getPropertyValue("--visible-header-height") !== value) {
-      profile.style.setProperty("--visible-header-height", value);
-    }
-  };
-
-  const scheduleAvailableHeight = () => {
-    if (!viewportFrame) viewportFrame = requestAnimationFrame(updateAvailableHeight);
-  };
-
   // Preserve the artwork's aspect ratio while reducing the portrait only
   // after the flexible space above the introduction has been exhausted.
   const resizePortrait = () => {
@@ -50,20 +27,7 @@ if (profile) {
 
   const resize = new ResizeObserver(resizePortrait);
   for (const element of [profile, main, introduction, position, contact]) resize.observe(element);
-  if (header) {
-    const headerResize = new ResizeObserver(scheduleAvailableHeight);
-    headerResize.observe(header);
-  }
-  window.addEventListener("scroll", scheduleAvailableHeight, { passive: true });
-  window.addEventListener("resize", scheduleAvailableHeight, { passive: true });
-  desktop.addEventListener("change", () => {
-    updateAvailableHeight();
-    resizePortrait();
-  });
-  document.fonts.ready.then(() => {
-    updateAvailableHeight();
-    resizePortrait();
-  });
-  updateAvailableHeight();
+  desktop.addEventListener("change", resizePortrait);
+  document.fonts.ready.then(resizePortrait);
   resizePortrait();
 }

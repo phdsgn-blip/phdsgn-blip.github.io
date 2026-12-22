@@ -94,6 +94,9 @@ async function closeGallery() {
 
 cards.forEach((card, i) => card.addEventListener('click', () => openGallery(i)));
 dialog.querySelector('.gallery-close').addEventListener('click', closeGallery);
+dialog.addEventListener('click', event => {
+  if (event.target === dialog || event.target === area) closeGallery();
+});
 dialog.querySelector('.gallery-prev').addEventListener('click', () => step(-1));
 dialog.querySelector('.gallery-next').addEventListener('click', () => step(1));
 dialog.addEventListener('cancel', event => { event.preventDefault(); closeGallery(); });
