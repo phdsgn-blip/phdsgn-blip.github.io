@@ -1,0 +1,97 @@
+@font-face {
+  font-family: Oswald;
+  src: url("/assets/fonts/Oswald-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Oswald;
+  src: url("/assets/fonts/Oswald-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Roboto;
+  src: url("/assets/fonts/Roboto-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Roboto;
+  src: url("/assets/fonts/Roboto-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("/assets/fonts/RobotoMono-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --color-background: #111111;
+  --color-surface: #191919;
+  --color-media: #1a1a19;
+  --color-rule: #3e3e3e;
+  --color-text: #f1f0ec;
+  --color-text-muted: #9c9c97;
+  --color-accent: #85aac2;
+  --color-focus: #8aa6b8;
+  --color-primary-default: #f1f0ec;
+  --color-primary-hover: #dedcd6;
+  --color-primary-pressed: #cfcdc7;
+  --color-secondary-default: #191919;
+  --color-secondary-hover: #212121;
+  --color-secondary-pressed: #262625;
+  --font-display: Oswald, sans-serif;
+  --font-body: Roboto, sans-serif;
+  --font-mono: "Roboto Mono", monospace;
+  --type-h1: 500 2.5rem / 2.75rem var(--font-display);
+  --type-h1-compact: 500 2rem / 2.375rem var(--font-display);
+  --type-h2: 500 2.25rem / 2.75rem var(--font-display);
+  --type-h2-compact: 500 1.75rem / 2.25rem var(--font-display);
+  --type-h3: 500 1.5rem / 2rem var(--font-display);
+  --type-body: 400 1rem / 1.5rem var(--font-body);
+  --type-body-compact: 400 0.875rem / 1.3125rem var(--font-body);
+  --type-caption: 400 0.75rem / 1.1875rem var(--font-mono);
+  --type-label: 400 0.75rem / 1.25rem var(--font-mono);
+  --type-button: 500 0.875rem / 1.25rem var(--font-body);
+  --type-link: 400 0.875rem / 1.1875rem var(--font-body);
+  --type-link-medium: 500 0.875rem / 1.1875rem var(--font-body);
+  --type-link-mono: 400 0.875rem / 1.1875rem var(--font-mono);
+  --type-brand: 400 1.125rem / 1.375rem var(--font-display);
+  --tracking-heading: 0.025rem;
+  --tracking-caption: 0.0375rem;
+  --tracking-label: 0.0875rem;
+  --content-max: 1920px;
+  --page-gutter: clamp(16px, 2.2599vw + 6.644px, 24px);
+  --radius-control: 2px;
+  --control-height: 44px;
+  --desktop-header-height: 55px;
+  --motion-fast: 200ms;
+  --motion-link: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --page-gutter: clamp(24px, 3.333333vw - 16px, 32px);
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --page-gutter: clamp(32px, 1.666667vw + 8px, 40px);
+  }
+}
